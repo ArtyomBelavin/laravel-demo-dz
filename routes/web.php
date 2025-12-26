@@ -36,7 +36,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Volt::route('admin/orders', 'admin.orders')->name('admin.orders');
 });
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'user'])->group(function () {
     Volt::route('orders', 'orders.index')->name('orders.index');
     Volt::route('orders/create', 'orders.create')->name('orders.create');
 });
